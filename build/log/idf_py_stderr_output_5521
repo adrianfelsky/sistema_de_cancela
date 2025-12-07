@@ -1,0 +1,18 @@
+Command: make -j 14 all
+info: Default value for ESP_PERIPH_CTRL_FUNC_IN_IRAM in sdkconfig is y but it is n according to Kconfig.
+Using default value from sdkconfig (y).
+Configuration Report                                                                                                                       
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+   Parser Version: 1                                                                                                                       
+   Verbosity: default                                                                                                                      
+   Defaults policy: sdkconfig                                                                                                              
+   Status: Finished with notifications                                                                                                     
+                                                                                                                                           
+  Default Value Mismatch                                                                                                                   
+   ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   
+    Using sdkconfig default values                                                                                                         
+    Choice symbols with different default selection between sdkconfig and Kconfig                                                          
+    LIBC_STDIN_LINE_ENDING: Kconfig default selection: choice deselected, sdkconfig default selection: LIBC_STDIN_LINE_ENDING_CR           
+    LIBC_STDOUT_LINE_ENDING: Kconfig default selection: choice deselected, sdkconfig default selection: LIBC_STDOUT_LINE_ENDING_CRLF       
+   ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 

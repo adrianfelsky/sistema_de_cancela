@@ -1,0 +1,2 @@
+source /home/adrianfelsky/ESP32/projeto/build/bootloader/gdbinit/symbols
+source /home/adrianfelsky/ESP32/projeto/build/bootloader/gdbinit/connect
