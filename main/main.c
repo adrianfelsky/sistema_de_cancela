@@ -236,8 +236,8 @@ void Task_Controle(void *pvParameters) {
                 // Incrementa contador de tempo
                 contador_tempo_bloqueado++;
 
-                // Se o contador chegar a 50 (50 * 100ms = 5 segundos)
-                if (contador_tempo_bloqueado >= 50) {
+                // Se o contador chegar a 20 (20 * 100ms = 2 segundos)
+                if (contador_tempo_bloqueado >= 20) {
                     printf("[ALERTA] Cancela Bloqueada!\n");
                     
                     // Emite Alerta Sonoro de Obstrução
