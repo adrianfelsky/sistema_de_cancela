@@ -28,7 +28,7 @@
 // Distância em centímetros para considerar que há um carro
 #define DIST_ATIVACAO  10   
 // Tempo (em ms) que a cancela espera após o carro sair antes de fechar
-#define TEMPO_SEGURANCA 5000 
+#define TEMPO_SEGURANCA 2000 
 
 // --- CONFIGURAÇÃO DO PWM (SERVO) ---
 // Usa o Timer 0 do hardware do ESP32
