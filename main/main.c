@@ -230,22 +230,18 @@ void Task_Controle(void *pvParameters) {
             // Enquanto a distância for menor que 10cm (carro embaixo), NÃO SAIA DAQUI.
             // Lê a variável global atualizada pela Task Sensor.
             while (g_distancia_atual < DIST_ATIVACAO) {
-                // Espera 100ms antes de checar de novo
                 vTaskDelay(pdMS_TO_TICKS(100));
                 
-                // Incrementa contador de tempo
                 contador_tempo_bloqueado++;
-
-                // Se o contador chegar a 50 (50 * 100ms = 5 segundos)
-                if (contador_tempo_bloqueado >= 50) {
+                // Alerta a cada 5 segundos (50 * 100ms)
+                if (contador_tempo_bloqueado >= 30) {
                     printf("[ALERTA] Cancela Bloqueada!\n");
-                    
-                    // Emite Alerta Sonoro de Obstrução
-                    gpio_set_level(PIN_BUZZER, 1);
-                    vTaskDelay(pdMS_TO_TICKS(200));
-                    gpio_set_level(PIN_BUZZER, 0);
-                    
-                    // Zera o contador para contar mais 5 segundos
+                    for(int i=0; i<2; i++){
+                        gpio_set_level(PIN_BUZZER, 1);
+                        vTaskDelay(pdMS_TO_TICKS(250));
+                        gpio_set_level(PIN_BUZZER, 0);
+                        vTaskDelay(pdMS_TO_TICKS(250));
+                    }
                     contador_tempo_bloqueado = 0;
                 }
             }
