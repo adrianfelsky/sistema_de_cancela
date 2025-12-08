@@ -28,7 +28,7 @@
 // Distância em centímetros para considerar que há um carro
 #define DIST_ATIVACAO  10   
 // Tempo (em ms) que a cancela espera após o carro sair antes de fechar
-#define TEMPO_SEGURANCA 2000 
+#define TEMPO_SEGURANCA 5000 
 
 // --- CONFIGURAÇÃO DO PWM (SERVO) ---
 // Usa o Timer 0 do hardware do ESP32
@@ -236,8 +236,8 @@ void Task_Controle(void *pvParameters) {
                 // Incrementa contador de tempo
                 contador_tempo_bloqueado++;
 
-                // Se o contador chegar a 20 (20 * 100ms = 2 segundos)
-                if (contador_tempo_bloqueado >= 20) {
+                // Se o contador chegar a 50 (50 * 100ms = 5 segundos)
+                if (contador_tempo_bloqueado >= 50) {
                     printf("[ALERTA] Cancela Bloqueada!\n");
                     
                     // Emite Alerta Sonoro de Obstrução
@@ -294,7 +294,7 @@ void Task_Log(void *pvParameters) {
     while(1) {
         // Imprime a distância lida para debug
         // Isso prova que o sistema não está travado
-        printf("[SYSTEM] Distancia no Sensor: %.1f cm\n", g_distancia_atual);
+        printf("[SYSTEM] Distancia do Sensor: %.1f cm\n", g_distancia_atual);
         // Executa a cada 2 segundos
         vTaskDelay(pdMS_TO_TICKS(2000));
     }
@@ -323,6 +323,6 @@ void app_main(void) {
         xTaskCreate(Task_Log,      "Logger",   2048, NULL, 1, NULL);
         
         // Mensagem inicial
-        printf("--- Sistema de Cancela Inteligente (Pinagem Otimizada) ---\n");
+        printf("--- Sistema de Cancela Inteligente ---\n");
     }
 }
