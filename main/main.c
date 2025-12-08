@@ -294,7 +294,7 @@ void Task_Log(void *pvParameters) {
     while(1) {
         // Imprime a distância lida para debug
         // Isso prova que o sistema não está travado
-        printf("[SYSTEM] Distancia do Sensor: %.1f cm\n", g_distancia_atual);
+        printf("[SYSTEM] Distancia no Sensor: %.1f cm\n", g_distancia_atual);
         // Executa a cada 2 segundos
         vTaskDelay(pdMS_TO_TICKS(2000));
     }
@@ -323,6 +323,6 @@ void app_main(void) {
         xTaskCreate(Task_Log,      "Logger",   2048, NULL, 1, NULL);
         
         // Mensagem inicial
-        printf("--- Sistema de Cancela Inteligente ---\n");
+        printf("--- Sistema de Cancela Inteligente (Pinagem Otimizada) ---\n");
     }
 }
